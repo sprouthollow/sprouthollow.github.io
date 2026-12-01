@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "characters": {
+  "sprout_hollow_original_farmer_01": {
+   "status": "preview-only (not used by the game)",
+   "role": "player candidate",
+   "base": "assets/characters/player/sprout_hollow_original_farmer_01/",
+   "sheet": {
+    "file": "character_sprite_sheet_4x3.png",
+    "cols": 4,
+    "rows": 3,
+    "cell": 362,
+    "sha256": "5f1c5ffe993f97ab8c6abab658c72df52d524b0c3ff4d6db06b599a930e67df5"
+   },
+   "source_manifest": "animation_manifest.json",
+   "anchor_note": "anchor = bottom-centre of opaque pixels (alpha>=128), measured per frame; align frames on this point",
+   "poses": {
+    "idle": {
+     "front": [
+      "idle_front"
+     ],
+     "back": [
+      "idle_back"
+     ],
+     "left": [
+      "idle_left"
+     ],
+     "right": [
+      "idle_right"
+     ]
+    },
+    "walk": {
+     "front": [
+      "walk_front_1",
+      "walk_front_2",
+      "walk_front_3",
+      "walk_front_4"
+     ],
+     "back": [
+      "walk_back_1",
+      "walk_back_2"
+     ],
+     "left": [
+      "walk_side_left"
+     ],
+     "right": [
+      "walk_side_right"
+     ]
+    }
+   },
+   "frames": {
+    "idle_front": {
+     "file": "frames/idle_front.png",
+     "sheet_cell": [
+      0,
+      0
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      108,
+      6,
+      280,
+      339
+     ],
+     "anchor": {
+      "x": 194,
+      "y": 339
+     },
+     "sha256": "6c7b38936a2f41cdd49e787f744ae5f1ad48dfd40bd8e733a44561ee12525aa6"
+    },
+    "idle_back": {
+     "file": "frames/idle_back.png",
+     "sheet_cell": [
+      1,
+      0
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      92,
+      8,
+      259,
+      339
+     ],
+     "anchor": {
+      "x": 175,
+      "y": 339
+     },
+     "sha256": "207cbe5b94d6a544127fc81dbc524f5e9992289c9ee9df58f6e879a04e6f509d"
+    },
+    "idle_left": {
+     "file": "frames/idle_left.png",
+     "sheet_cell": [
+      2,
+      0
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      84,
+      7,
+      254,
+      338
+     ],
+     "anchor": {
+      "x": 169,
+      "y": 338
+     },
+     "sha256": "d14b79b18069aa1c625618f8cbed37272797baf7373f137408e52021a995b2c1"
+    },
+    "idle_right": {
+     "file": "frames/idle_right.png",
+     "sheet_cell": [
+      3,
+      0
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      77,
+      6,
+      243,
+      338
+     ],
+     "anchor": {
+      "x": 160,
+      "y": 338
+     },
+     "sha256": "810928f420f309fc4c8a285ed65cb1bb66f3e427011056be8b89a44e785db13c"
+    },
+    "walk_front_1": {
+     "file": "frames/walk_front_1.png",
+     "sheet_cell": [
+      0,
+      1
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      108,
+      4,
+      281,
+      342
+     ],
+     "anchor": {
+      "x": 194,
+      "y": 342
+     },
+     "sha256": "11f04d635fb675c9798239922d62cdc9ca279fb5f4a72fc130698bfd57ac0d36"
+    },
+    "walk_front_2": {
+     "file": "frames/walk_front_2.png",
+     "sheet_cell": [
+      1,
+      1
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      101,
+      6,
+      272,
+      342
+     ],
+     "anchor": {
+      "x": 186,
+      "y": 342
+     },
+     "sha256": "8ca1243ae62c7188141e032c76560cbd9f187f72581bf3a2b24d1a62a5efbeca"
+    },
+    "walk_front_3": {
+     "file": "frames/walk_front_3.png",
+     "sheet_cell": [
+      2,
+      1
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      102,
+      7,
+      273,
+      342
+     ],
+     "anchor": {
+      "x": 187,
+      "y": 342
+     },
+     "sha256": "a465d58dea01f7240217067c81361654a79857ec3df1324d5927ce1ce0c495a5"
+    },
+    "walk_front_4": {
+     "file": "frames/walk_front_4.png",
+     "sheet_cell": [
+      3,
+      1
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      96,
+      4,
+      267,
+      342
+     ],
+     "anchor": {
+      "x": 181,
+      "y": 342
+     },
+     "sha256": "1363026f05cffb77f970c2774c518c3496add1dbc45e5e3b30f0ae95e0da2416"
+    },
+    "walk_back_1": {
+     "file": "frames/walk_back_1.png",
+     "sheet_cell": [
+      0,
+      2
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      111,
+      6,
+      280,
+      341
+     ],
+     "anchor": {
+      "x": 195,
+      "y": 341
+     },
+     "sha256": "48d2cd6c7e06c28fbe208bc5efa0c2aaadbf15ebc98c83bb0a191d5fb65362cd"
+    },
+    "walk_back_2": {
+     "file": "frames/walk_back_2.png",
+     "sheet_cell": [
+      1,
+      2
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      93,
+      6,
+      264,
+      341
+     ],
+     "anchor": {
+      "x": 178,
+      "y": 341
+     },
+     "sha256": "9b6f4bfa4429d1133583a98d6dcc636dc5e902c96359f676e686b35b6d1e64cb"
+    },
+    "walk_side_left": {
+     "file": "frames/walk_side_left.png",
+     "sheet_cell": [
+      2,
+      2
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      76,
+      8,
+      255,
+      341
+     ],
+     "anchor": {
+      "x": 165,
+      "y": 341
+     },
+     "sha256": "408ac9dbb61b6efea256ca77faa8f35537e5c94c5431dcd87521fffb6d1f7cf3"
+    },
+    "walk_side_right": {
+     "file": "frames/walk_side_right.png",
+     "sheet_cell": [
+      3,
+      2
+     ],
+     "size": [
+      362,
+      362
+     ],
+     "opaque_bbox": [
+      87,
+      7,
+      276,
+      341
+     ],
+     "anchor": {
+      "x": 181,
+      "y": 341
+     },
+     "sha256": "ce216ff1cabc497d68554694c81619337972ccf7802f0b29f9b31ace88bac17a"
+    }
+   }
+  }
+ }
+}

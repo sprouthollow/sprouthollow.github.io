@@ -1,0 +1,117 @@
+{
+  "character_id": "sprout_hollow_original_farmer_01",
+  "description": "Original cozy farmer character with wavy brown hair, leaf-and-flower hair clip, cream shirt, olive overalls, coral scarf, satchel and brown boots.",
+  "source_sheet": {
+    "file": "character_sprite_sheet_4x3.png",
+    "width": 1448,
+    "height": 1086,
+    "columns": 4,
+    "rows": 3,
+    "cell_width": 362,
+    "cell_height": 362
+  },
+  "frames": [
+    {
+      "file": "frames/idle_front.png",
+      "column": 0,
+      "row": 0,
+      "width": 362,
+      "height": 362,
+      "pose": "idle_front"
+    },
+    {
+      "file": "frames/idle_back.png",
+      "column": 1,
+      "row": 0,
+      "width": 362,
+      "height": 362,
+      "pose": "idle_back"
+    },
+    {
+      "file": "frames/idle_left.png",
+      "column": 2,
+      "row": 0,
+      "width": 362,
+      "height": 362,
+      "pose": "idle_left"
+    },
+    {
+      "file": "frames/idle_right.png",
+      "column": 3,
+      "row": 0,
+      "width": 362,
+      "height": 362,
+      "pose": "idle_right"
+    },
+    {
+      "file": "frames/walk_front_1.png",
+      "column": 0,
+      "row": 1,
+      "width": 362,
+      "height": 362,
+      "pose": "walk_front_1"
+    },
+    {
+      "file": "frames/walk_front_2.png",
+      "column": 1,
+      "row": 1,
+      "width": 362,
+      "height": 362,
+      "pose": "walk_front_2"
+    },
+    {
+      "file": "frames/walk_front_3.png",
+      "column": 2,
+      "row": 1,
+      "width": 362,
+      "height": 362,
+      "pose": "walk_front_3"
+    },
+    {
+      "file": "frames/walk_front_4.png",
+      "column": 3,
+      "row": 1,
+      "width": 362,
+      "height": 362,
+      "pose": "walk_front_4"
+    },
+    {
+      "file": "frames/walk_back_1.png",
+      "column": 0,
+      "row": 2,
+      "width": 362,
+      "height": 362,
+      "pose": "walk_back_1"
+    },
+    {
+      "file": "frames/walk_back_2.png",
+      "column": 1,
+      "row": 2,
+      "width": 362,
+      "height": 362,
+      "pose": "walk_back_2"
+    },
+    {
+      "file": "frames/walk_side_left.png",
+      "column": 2,
+      "row": 2,
+      "width": 362,
+      "height": 362,
+      "pose": "walk_side_left"
+    },
+    {
+      "file": "frames/walk_side_right.png",
+      "column": 3,
+      "row": 2,
+      "width": 362,
+      "height": 362,
+      "pose": "walk_side_right"
+    }
+  ],
+  "format": "PNG RGBA; transparent pixels preserved",
+  "notes": [
+    "Frames are equal-size crops from the generated 4x3 sheet.",
+    "Pose sequence is a concept/pose set, not yet a verified seamless directional walk cycle.",
+    "Review alpha edges and frame alignment in the target renderer before production integration."
+  ]
+}

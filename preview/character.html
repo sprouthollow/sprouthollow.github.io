@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Character preview · Sprout Hollow (test)</title>
+<style>
+:root{--bg:#f6efe2;--ink:#4a3a2a;--card:#fffaf0;--line:#e3d5bd;--acc:#6f8f4e}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font-size:17px;margin:0}.tag{background:#f3d9a6;padding:2px 8px;border-radius:9px;font-size:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,select{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;min-height:34px}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{padding:12px 16px;display:grid;gap:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+h2{font-size:14px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cell),1fr));gap:8px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.box{width:var(--sz);height:var(--sz);position:relative;border-radius:6px;overflow:hidden}
+.bg-check{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px}
+.bg-grass{background:url(../art/meadow.webp) center/cover}
+.bg-dark{background:#1e2420}.bg-white{background:#fff}
+.box img{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:auto}
+.box.guides::after{content:"";position:absolute;inset:0;border:1px dashed rgba(255,0,0,.6);pointer-events:none}
+.base{position:absolute;left:0;right:0;height:1px;background:rgba(255,0,0,.7)}
+.cx{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,120,255,.7)}
+.sizes{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+#stage{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+#info{font:12px ui-monospace,monospace;white-space:pre-wrap}
+</style></head><body>
+<header><h1>Farmer 01: character preview</h1><span class="tag">test scene, not used by the game</span>
+<div class="ctl">Background:
+ <button data-bg="check" class="on">Checker</button><button data-bg="grass">Meadow art</button><button data-bg="dark">Dark</button><button data-bg="white">White</button></div>
+<div class="ctl"><label><input type="checkbox" id="guides" checked> Guides</label>
+ <label><input type="checkbox" id="anchor"> Align on feet anchor</label></div>
+<div class="ctl" id="dpr"></div></header>
+<main>
+<section><h2>All 12 poses, one at a time</h2><div class="grid" id="poses" style="--cell:130px"></div></section>
+<section><h2>Size ladder (selected pose)</h2>
+ <div class="ctl" style="margin-bottom:8px"><select id="pose"></select></div>
+ <div class="sizes" id="ladder"></div></section>
+<section><h2>Pose sequence player (time-based, independent of frame rate)</h2>
+ <div class="ctl" style="margin-bottom:8px"><select id="seq"></select>
+  <select id="fps"><option>4</option><option selected>6</option><option>8</option><option>10</option></select> fps
+  <button id="play">Pause</button></div>
+ <div id="stage"></div>
+ <p style="font-size:12px;margin:8px 0 0">These poses are not confirmed to form a seamless loop. This player only shows them in order so they can be reviewed.</p></section>
+<section><h2>Frame data</h2><div id="info"></div></section>
+</main>
+<script>
+(async()=>{
+const reg=(await (await fetch('../assets/characters/registry.json')).json()).characters.sprout_hollow_original_farmer_01;
+const base='../'+reg.base, F=reg.frames, N=362;
+const q=new URLSearchParams(location.search);
+let bg=q.get('bg')||'check', guides=true, anchor=q.has('anchor');
+document.getElementById('dpr').textContent='devicePixelRatio: '+devicePixelRatio;
+document.getElementById('anchor').checked=anchor;
+// offset so each frame's feet anchor sits at a shared point (cx 181, y 343)
+const off=p=>anchor?{x:(181-F[p].anchor.x)/N*100,y:(343-F[p].anchor.y)/N*100}:{x:0,y:0};
+function sprite(p,sz){
+  const o=off(p);
+  return `<div class="box bg-${bg} ${guides?'guides':''}" style="--sz:${sz}px">
+   <img src="${base+F[p].file}" alt="${p}" width="${N}" height="${N}" decoding="async" style="transform:translate(${o.x}%,${o.y}%)">
+   ${guides?`<div class="base" style="top:${343/N*100}%"></div><div class="cx" style="left:${181/N*100}%"></div>`:''}</div>`}
+const names=Object.keys(F);
+const draw=()=>{
+ document.getElementById('poses').innerHTML=names.map(p=>`<div class="cell">${sprite(p,120)}<b>${p}</b></div>`).join('');
+ const p=document.getElementById('pose').value||names[0];
+ document.getElementById('ladder').innerHTML=[32,48,64,96,128,181,256,362].map(s=>`<div class="cell">${sprite(p,s)}${s}px</div>`).join('');
+ document.getElementById('info').textContent=names.map(n=>`${n.padEnd(16)} anchor x${F[n].anchor.x} y${F[n].anchor.y}  bbox ${F[n].opaque_bbox.join(',')}`).join('\n');
+};
+const sel=(id,opts)=>{document.getElementById(id).innerHTML=opts.map(o=>`<option>${o}</option>`).join('')};
+sel('pose',names);
+const seqs={};for(const[k,d]of Object.entries(reg.poses))for(const[dir,fr]of Object.entries(d))seqs[k+' '+dir]=fr;
+sel('seq',Object.keys(seqs));document.getElementById('seq').value='walk front';
+// sequence player: frame index from elapsed time, so speed is the same at 30/60/120 Hz
+let t0=performance.now(),playing=!q.has('still'),last=-1;
+function tick(now){
+ const fr=seqs[document.getElementById('seq').value],fps=+document.getElementById('fps').value;
+ const i=playing?Math.floor((now-t0)/1000*fps)%fr.length:0;
+ const key=fr[i]+bg+guides+anchor;
+ if(key!==last){last=key;document.getElementById('stage').innerHTML=[96,180].map(s=>`<div class="cell">${sprite(fr[i],s)}${fr[i]} @${s}px</div>`).join('')}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+document.querySelectorAll('[data-bg]').forEach(b=>{b.classList.toggle('on',b.dataset.bg===bg);b.onclick=()=>{bg=b.dataset.bg;document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x===b));last=-1;draw()}});
+document.getElementById('guides').onchange=e=>{guides=e.target.checked;last=-1;draw()};
+document.getElementById('anchor').onchange=e=>{anchor=e.target.checked;last=-1;draw()};
+document.getElementById('pose').onchange=draw;
+document.getElementById('play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pause':'Play';t0=performance.now();last=-1};
+draw();
+})();
+</script></body></html>
